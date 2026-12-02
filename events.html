@@ -1,0 +1,314 @@
+<!DocType html>
+<HTML lang="en"> 
+<Head>
+     <link rel="stylesheet" href="styles.css">
+<!-- 
+    Name of Website: Vibin' Games 
+    Author: Tonio Pauley
+    Description: Code for Home Page
+-->
+    <title>VIBIN' GAMES</title>
+    </Head>
+    <body>
+        <header>
+            <section id="banner">
+            </section>
+            <nav>
+            <!-- Navigation items will be placed here -->
+                <UL>
+                    <LI><A HREF="index.html">Home</A></LI>
+                    <LI><A HREF="about.html">About</A></LI>
+                    <LI><A HREF="news.html">News</A></LI>
+                    <LI><A HREF="coming soon.html">Coming Soon</A></LI>
+                    <LI><A HREF="find us.html">Find Us</A></LI>
+                    <LI><A HREF="events.html">Events</A></LI>
+                    <LI><A HREF="chat features.html">Chat Features</A></LI>
+                </UL>
+            </nav>
+        </header>
+
+ 
+<H3>Event Calendar</H3>
+<P>Fill free to leave a note on the calendar about any of the events mentioned below:</P> 
+<br>
+<div class="note-calendar-widget">
+  <style>
+    .note-calendar-widget {
+      width: 380px;
+      font-family: Arial, sans-serif;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .note-calendar-widget .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: bold;
+    }
+    .note-calendar-widget .cal-header button {
+      background: #334155;
+      border: none;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .note-calendar-widget .cal-header button:hover {
+      background: #475569;
+    }
+    .note-calendar-widget .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      padding: 10px;
+      gap: 4px;
+    }
+    .note-calendar-widget .day-name {
+      font-weight: bold;
+      color: #64748b;
+      font-size: 0.85rem;
+      padding-bottom: 6px;
+    }
+    .note-calendar-widget .day {
+      padding: 8px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid transparent;
+    }
+    .note-calendar-widget .day:hover {
+      background: #f1f5f9;
+    }
+    .note-calendar-widget .day.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+      font-weight: bold;
+    }
+    .note-calendar-widget .day.today {
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: bold;
+    }
+    .note-calendar-widget .day.has-note::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .note-calendar-widget .day.today.has-note::after {
+      background: #fde047;
+    }
+    .note-calendar-widget .note-panel {
+      border-top: 1px solid #e2e8f0;
+      padding: 15px;
+      background: #f8fafc;
+    }
+    .note-calendar-widget .note-panel h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+    .note-calendar-widget .note-panel textarea {
+      width: 100%;
+      height: 70px;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      resize: vertical;
+      font-family: inherit;
+      margin-bottom: 8px;
+    }
+    .note-calendar-widget .note-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .note-calendar-widget .note-actions button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .note-calendar-widget .save-btn {
+      background: #2563eb;
+      color: white;
+    }
+    .note-calendar-widget .delete-btn {
+      background: #e2e8f0;
+      color: #334155;
+    }
+  </style>
+
+  <div class="cal-header">
+    <button type="button" id="nc-prev">&lt;</button>
+    <span id="nc-month-year"></span>
+    <button type="button" id="nc-next">&gt;</button>
+  </div>
+
+  <div class="cal-grid" id="nc-grid"></div>
+
+  <div class="note-panel">
+    <h4 id="nc-selected-label">Select a date to add a note</h4>
+    <textarea id="nc-note-input" placeholder="Type your note here..." disabled></textarea>
+    <div class="note-actions">
+      <button type="button" class="save-btn" id="nc-save-btn" disabled>Save Note</button>
+      <button type="button" class="delete-btn" id="nc-delete-btn" disabled>Clear</button>
+    </div>
+  </div>
+
+  <script>
+(function() {
+      const grid = document.getElementById('nc-grid');
+      const monthYear = document.getElementById('nc-month-year');
+      const selectedLabel = document.getElementById('nc-selected-label');
+      const noteInput = document.getElementById('nc-note-input');
+      const saveBtn = document.getElementById('nc-save-btn');
+      const deleteBtn = document.getElementById('nc-delete-btn');
+
+      let currentDate = new Date();
+      let selectedDateKey = null;
+
+      // Load saved notes from browser storage
+      let notes = JSON.parse(localStorage.getItem('html5_calendar_notes')) || {};
+
+      function formatKey(year, month, day) {
+        return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      }
+
+      function renderCalendar() {
+        grid.innerHTML = '';
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        monthYear.textContent = currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+        ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(day => {
+          grid.innerHTML += `<div class="day-name">${day}</div>`;
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const today = new Date();
+
+        for (let i = 0; i < firstDay; i++) {
+          grid.innerHTML += `<div></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateKey = formatKey(year, month, day);
+          const dayEl = document.createElement('div');
+          dayEl.className = 'day';
+          dayEl.textContent = day;
+
+          if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+            dayEl.classList.add('today');
+          }
+          if (notes[dateKey]) {
+            dayEl.classList.add('has-note');
+          }
+          if (dateKey === selectedDateKey) {
+            dayEl.classList.add('selected');
+          }
+
+          dayEl.onclick = () => selectDate(year, month, day, dateKey);
+          grid.appendChild(dayEl);
+        }
+      }
+
+      function selectDate(year, month, day, dateKey) {
+        selectedDateKey = dateKey;
+        const readableDate = new Date(year, month, day).toLocaleDateString('en-US', {
+          month: 'short', day: 'numeric', year: 'numeric'
+        });
+
+        selectedLabel.textContent = `Notes for ${readableDate}`;
+        noteInput.disabled = false;
+        saveBtn.disabled = false;
+        deleteBtn.disabled = false;
+        noteInput.value = notes[dateKey] || '';
+        noteInput.focus();
+        renderCalendar();
+      }
+
+      saveBtn.onclick = () => {
+        if (!selectedDateKey) return;
+        const text = noteInput.value.trim();
+        if (text) {
+          notes[selectedDateKey] = text;
+        } else {
+          delete notes[selectedDateKey];
+        }
+        localStorage.setItem('html5_calendar_notes', JSON.stringify(notes));
+        renderCalendar();
+      };
+
+      deleteBtn.onclick = () => {
+        if (!selectedDateKey) return;
+        noteInput.value = '';
+        delete notes[selectedDateKey];
+        localStorage.setItem('html5_calendar_notes', JSON.stringify(notes));
+        renderCalendar();
+      };
+
+      document.getElementById('nc-prev').onclick = () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+      };
+
+      document.getElementById('nc-next').onclick = () => {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+      };
+
+      renderCalendar();
+    })();
+  </script>
+</div>
+<br>
+<P>Here is a list of future and upcoming events as of November 2026:</P>
+<UL>
+    <LI>Zombies On The Run Gaming Convention on 12/18/2026!</LI>
+    <LI>Local Streamers Gaming Convention on 1/8/2027!</LI>
+    <LI>Zombies On The Run 2 early behind the scenes watch party on 6/18/2027!</LI>
+    <LI>Worldwide Streamers meet & greet on 8/14/2027!</LI>
+    <LI>The Last Survivor early behind the scenes watch party on 12/10/2027!</LI>
+</UL>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br>
+<P style="text-align: center;">Copyright &copy; All Rights Reserved by VIBIN' GAMES LLC</P>
+
+
+</BODY> 
+</HTML>

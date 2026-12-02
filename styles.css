@@ -66,12 +66,6 @@ nav ul li a:hover{
     color: yellow; 
 }
 
-table,
-td,
-th,tr {
-    border: 1px solid red;
-} 
-
 td,
 th {
     padding: 5px;
@@ -88,3 +82,85 @@ table,tr, td {
 Table, td {
     text-align: center;
 }
+
+.footer-box {
+  width: 1326px;           /* Sets the width of the rectangle */
+  height: 600px;          /* Sets the height of the rectangle */
+  background-color: orange; /* Gives the box a background color */
+  border: 2px solid #333; /* Adds a solid border around the box */
+  padding: 15px;          /* Adds space inside the box around your text */
+  margin: 0 auto;         /* Centers the box horizontally in the footer */
+    /* Add these 3 lines to move your content to the bottom: */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+} 
+
+/* Add this right below .footer-box to blend and make your black logos transparent: */
+.footer-box img {
+  mix-blend-mode: darken;   /* Blends out the orange background on the logo images */
+  opacity: 0.7;             /* Makes the black logos slightly transparent */
+  transition: opacity 0.3s ease;
+}
+
+.footer-box img:hover {
+  opacity: 1;               /* Makes the logo solid when hovered over */
+} 
+
+.page-layout {
+  display: flex;
+  align-items: flex-start; /* Keeps the bottom edge from stretching */
+  gap: 20px;
+}
+
+main {
+  flex: 1;
+}
+
+.sidebar-box {
+  width: 250px;
+  min-height: 600px;       /* Makes the box tall */
+  margin-top: -600px;       /* Pulls the top edge upward by 60px */
+  padding: 20px;
+  border: 2px solid #333;
+  background-color: orange;
+} 
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.article-container {
+  display: flex;
+  gap: 24px;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.sidebar-box {
+  order: -1;
+  flex: 0 0 250px;
+  margin-left: -8px; /* Pulls the box 100px further left; increase the number to move it more */
+  background-color: orange;
+  border-left: 4px solid #333;
+  padding: 16px;
+  height: fit-content;
+} 
+
+  aside {
+    float: right;
+    margin-left: 20px; /* Prevents text from touching the left border */
+  }
+  .sidebar-box { 
+    width: 250px;
+    padding: 20px;
+    border: 2px solid #333;
+    background-color: orange;
+    position: relative;
+  left: 2px; /* Moves the box 30px to the right */ 
+  } 

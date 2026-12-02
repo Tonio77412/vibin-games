@@ -1,0 +1,93 @@
+<!DocType html>
+<HTML lang="en"> 
+<Head>
+     <link rel="stylesheet" href="styles.css">
+<!-- 
+    Name of Website: Vibin' Games 
+    Author: Tonio Pauley
+    Description: Code for Team Member Form Page
+-->
+    <title>VIBIN' GAMES</title>
+    </Head>
+    <body>
+        <header>
+            <section id="banner">
+            </section>
+            <nav>
+            <!-- Navigation items will be placed here -->
+                <UL>
+                    <LI><A HREF="index.html">Home</A></LI>
+                    <LI><A HREF="about.html">About</A></LI>
+                    <LI><A HREF="news.html">News</A></LI>
+                    <LI><A HREF="coming soon.html">Coming Soon</A></LI>
+                    <LI><A HREF="find us.html">Find Us</A></LI>
+                    <LI><A HREF="events.html">Events</A></LI>
+                    <LI><A HREF="chat features.html">Chat Features</A></LI>
+                </UL>
+            </nav>
+        </header>
+
+ 
+<H3>Team Member Form</H3>
+<Form method="post" action="team member.html" style="background-color: orange;">
+<br>
+<br>
+<P>Welcome! Please fill in your information and we will reach out to you shortly.</P>
+<br>
+Provide your resume here: <input type="file" name="uploadFile"/>
+<br>
+<br>
+Enter Your Name: <input type="text" name="Name" size="40" Required="Required"/> 
+<br>
+<br>
+Enter Your Email: <input type="text" name="Email" size="40" Required="Required"/> 
+<br>
+<br>
+Phone Number: <input type="text" name="Phone Number" size="40"/> 
+<br>
+<br>
+ <form action="/submit-form" method="POST">
+    <label for="dob">Date of Birth:</label>
+    <input 
+      type="date" 
+      id="dob" 
+      name="dob" 
+      min="1900-01-01" 
+      max="2026-11-17" 
+      required
+    >
+<br>
+<br>
+    Please specify which roles interest you the most. (Check all that apply):<br/> 
+    <br>
+    <input type="checkbox" name="Employment"/>Video Game Reviewer<br/>
+    <input type="checkbox" name="Employment"/>Website Support<br>
+    <input type="checkbox" name="Employment"/>Video Game Designer<br>
+    <input type="checkbox" name="Employment"/>Video Game Developer<br>
+<br>
+<P>If there is anything else i need to know. Put it here.</P>
+Comments:<br>
+    <textarea name="comments" cols="30" rows="3">
+
+    </textarea>
+<br>
+<br>
+<input type="Reset">
+<input type="Submit">
+<br>
+
+    
+    
+
+<P style="text-align: center;">Copyright &copy; All Rights Reserved by VIBIN' GAMES LLC</P>
+
+
+
+
+
+
+
+
+
+</BODY> 
+</HTML>
